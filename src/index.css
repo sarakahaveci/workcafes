@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased dark:bg-night dark:text-paper;
+  }
+  :focus-visible {
+    outline: 3px solid #f5c518;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    * {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink/15 px-3 py-1.5 text-sm font-medium text-ink-soft transition-colors dark:border-night-line dark:text-paper/80;
+  }
+  .chip-toggle {
+    @apply chip cursor-pointer hover:border-ink/40 dark:hover:border-paper/40;
+  }
+  .chip-toggle[aria-pressed='true'] {
+    @apply border-ink bg-ink text-paper dark:border-volt dark:bg-volt dark:text-ink;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-paper hover:bg-pine-deep dark:bg-volt dark:text-ink dark:hover:bg-[#ffd740];
+  }
+  .btn-ghost {
+    @apply btn border border-ink/20 hover:bg-ink/5 dark:border-night-line dark:hover:bg-paper/5;
+  }
+  .field {
+    @apply w-full rounded-lg border border-ink/20 bg-white px-3 py-2.5 text-sm text-ink placeholder:text-ink/40 dark:border-night-line dark:bg-night dark:text-paper dark:placeholder:text-paper/40;
+  }
+}
