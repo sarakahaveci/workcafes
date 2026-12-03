@@ -53,3 +53,4 @@ src/
 
 `src/data/cafes.ts` holds 20 places from the Smileys Cowork Places Google Maps list. Wi-Fi speed, outlets, noise and hours are not in that list, so those places show "Not rated yet" until you add the values. Neighborhoods are filled in only where the place name states one; the rest are set to "Istanbul".
 # workcafes
+# workcafes
